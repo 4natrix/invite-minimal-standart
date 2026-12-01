@@ -364,8 +364,58 @@
             font-family: 'Cardo', 'Georgia', serif;
             color: #6a6a6a;
             font-size: 1rem;
-            margin-top: 15px;
+            margin-top: 10px;
             font-style: italic;
+        }
+
+        .wa-rsvp-box {
+            max-width: 420px;
+            margin: 28px auto 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .guest-name-input {
+            width: 100%;
+            padding: 13px 16px;
+            border: 1px solid #e0e0e0;
+            background: #faf9f7;
+            color: #1e1e1e;
+            font-family: 'Cardo', 'Georgia', serif;
+            font-size: 1.05rem;
+            outline: none;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+
+        .guest-name-input:focus {
+            border-color: #b5a37e;
+            background: #ffffff;
+        }
+
+        .wa-confirm-btn {
+            font-family: 'Inter', 'Arial', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 13px 24px;
+            background: #1e1e1e;
+            color: #ffffff;
+            border: 1px solid #1e1e1e;
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: all 0.2s;
+        }
+
+        .wa-confirm-btn:hover {
+            background: #b5a37e;
+            border-color: #b5a37e;
+            color: #ffffff;
         }
         
         .music-player {
@@ -493,7 +543,7 @@
     </style>
 </head>
 <body>
-    <!-- ⭐⭐⭐ ГЕРОЙ - ЧЕРНО-БЕЛОЕ ФОТО ⭐⭐⭐ -->
+    <!-- ГЕРОЙ -->
     <section class="hero" id="heroSection">
         <div class="hero-content fade-in">
             <div class="hero-pre" id="heroPre">ПРИГЛАШЕНИЕ НА СВАДЬБУ</div>
@@ -506,7 +556,7 @@
             
             <div class="hero-divider"></div>
             
-            <!-- ⭐⭐⭐ ТАЙМЕР ⭐⭐⭐ -->
+            <!-- ТАЙМЕР -->
             <div class="timer-section">
                 <div class="timer-grid">
                     <div class="timer-item">
@@ -535,11 +585,11 @@
         </div>
     </section>
     
-    <!-- ⭐⭐⭐ МЕСТО ПРОВЕДЕНИЯ - МИНИМАЛИЗМ ⭐⭐⭐ -->
+    <!-- МЕСТО ПРОВЕДЕНИЯ -->
     <section class="venue-section" id="venueSection">
         <div class="container">
             <h2 class="section-title" id="venueSectionTitle">Место проведения</h2>
-            <div class="section-subtitle" id="venueSubtitle">Локация</div>
+            <div class="section-subtitle" id="venueSubtitle">LOCATION</div>
             <div class="section-divider"></div>
             
             <div class="venue-card">
@@ -566,20 +616,34 @@
                 </a>
             </div>
             
-            <!-- Контакты - только телефон -->
+            <!-- Контакты и подтверждение через WhatsApp -->
             <div class="contact-box" id="contactBox">
-                <div class="contact-title" id="contactTitle">ПОДТВЕРДИТЕ ПРИСУТСТВИЕ, НАЖМИТЕ</div>
-                <a id="contactPhoneLink" href="tel:+77771234567" class="contact-phone">
+                <div class="contact-title" id="contactTitle">ПОДТВЕРДИТЕ ПРИСУТСТВИЕ</div>
+                <a id="contactPhoneLink" href="#" target="_blank" rel="noopener noreferrer" class="contact-phone">
                     +7 (777) 123-45-67
                 </a>
                 <div class="contact-name" id="contactRole">
                     Айгуль, организатор
                 </div>
+
+                <div class="wa-rsvp-box">
+                    <input
+                        type="text"
+                        id="guestFullName"
+                        class="guest-name-input"
+                        placeholder="Фамилия и имя"
+                        autocomplete="name"
+                    >
+                    <a id="waConfirmBtn" href="#" target="_blank" rel="noopener noreferrer" class="wa-confirm-btn">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>Подтвердить в WhatsApp</span>
+                    </a>
+                </div>
             </div>
         </div>
     </section>
     
-    <!-- ⭐⭐⭐ ФУТЕР - МИНИМАЛИЗМ ⭐⭐⭐ -->
+    <!-- ФУТЕР -->
     <footer>
         <div class="footer-names" id="footerNames">
             Айбек <span class="footer-heart">✦</span> Айгерим
@@ -592,7 +656,7 @@
         </div>
     </footer>
     
-    <!-- ⭐⭐⭐ МУЗЫКА ⭐⭐⭐ -->
+    <!-- МУЗЫКА -->
     <div class="music-player" id="musicPlayer">
         <button class="music-btn" id="musicToggle" type="button">
             <i class="fas fa-music"></i>
@@ -606,7 +670,6 @@
     <script>
         // ЕДИНЫЙ КОНФИГ — МЕНЯЕШЬ ТОЛЬКО ЕГО ПОД КАЖДЫЙ ЗАКАЗ
         const EVENT_CONFIG = {
-         
             pageTitle: "Айбек & Айгерим | Свадьба в Астане",
 
             hero: {
@@ -634,10 +697,14 @@
             },
 
             contact: {
-                title: "ПОДТВЕРДИТЕ ПРИСУТСТВИЕ,НАЖМИТЕ НА НОМЕР",
-                phoneDisplay: "+7 (706) 654-28-10",
-                phoneTel: "+77066542810",
-                roleText: "Айгуль, организатор"
+                title: "ПОДТВЕРДИТЕ ПРИСУТСТВИЕ",
+                phoneDisplay: "+7 (777) 123-45-67",
+                waPhone: "77771234567", // только цифры без + и пробелов
+                roleText: "Айгуль, организатор",
+                placeholderName: "Фамилия и имя",
+                waButtonText: "Подтвердить в WhatsApp",
+                messageWithName: "Здравствуйте! Я {name}, буду на свадьбе 27 июня 2027.",
+                messageWithoutName: "Здравствуйте! Буду на свадьбе 27 июня 2027."
             },
 
             footer: {
@@ -660,6 +727,31 @@
         function setHtml(id, val) {
             const el = document.getElementById(id);
             if (el && val !== undefined) el.innerHTML = val;
+        }
+
+        function buildWhatsAppUrl() {
+            const { contact } = EVENT_CONFIG;
+            const rawDigits = String(contact?.waPhone || contact?.phoneDisplay || "").replace(/\D/g, "");
+            if (!rawDigits) return "#";
+
+            const inputEl = document.getElementById("guestFullName");
+            const guestName = inputEl ? inputEl.value.trim() : "";
+
+            const template = guestName
+                ? (contact?.messageWithName || "Здравствуйте! Я {name}, буду на свадьбе 27 июня 2027.")
+                : (contact?.messageWithoutName || "Здравствуйте! Буду на свадьбе 27 июня 2027.");
+
+            const finalText = template.replace("{name}", guestName);
+            return `https://wa.me/${rawDigits}?text=${encodeURIComponent(finalText)}`;
+        }
+
+        function syncWhatsAppLinks() {
+            const waUrl = buildWhatsAppUrl();
+            const phoneLink = document.getElementById("contactPhoneLink");
+            const waBtn = document.getElementById("waConfirmBtn");
+
+            if (phoneLink) phoneLink.href = waUrl;
+            if (waBtn) waBtn.href = waUrl;
         }
 
         (function applyConfig() {
@@ -710,16 +802,24 @@
                 if (btn2gis && venue.links?.twoGis) btn2gis.href = venue.links.twoGis;
             }
 
-            // Контакт
+            // Контакты и WhatsApp
             if (contact) {
                 setText("contactTitle", contact.title);
+                setText("contactPhoneLink", contact.phoneDisplay);
                 setText("contactRole", contact.roleText);
-                const phoneLink = document.getElementById("contactPhoneLink");
-                if (phoneLink) {
-                    phoneLink.textContent = contact.phoneDisplay || "";
-                    if (contact.phoneTel) phoneLink.href = `tel:${contact.phoneTel}`;
+
+                const inputEl = document.getElementById("guestFullName");
+                if (inputEl && contact.placeholderName) {
+                    inputEl.placeholder = contact.placeholderName;
+                }
+
+                const waBtnSpan = document.querySelector("#waConfirmBtn span");
+                if (waBtnSpan && contact.waButtonText) {
+                    waBtnSpan.textContent = contact.waButtonText;
                 }
             }
+
+            syncWhatsAppLinks();
 
             // Футер
             if (footer) {
@@ -741,6 +841,21 @@
                 }
             }
         })();
+
+        // Обновление ссылки WhatsApp при вводе и перед переходом
+        const guestNameInput = document.getElementById("guestFullName");
+        const phoneLinkEl = document.getElementById("contactPhoneLink");
+        const waConfirmBtnEl = document.getElementById("waConfirmBtn");
+
+        if (guestNameInput) {
+            guestNameInput.addEventListener("input", syncWhatsAppLinks);
+        }
+        if (phoneLinkEl) {
+            phoneLinkEl.addEventListener("click", syncWhatsAppLinks);
+        }
+        if (waConfirmBtnEl) {
+            waConfirmBtnEl.addEventListener("click", syncWhatsAppLinks);
+        }
 
         // Таймер
         function updateTimer() {
